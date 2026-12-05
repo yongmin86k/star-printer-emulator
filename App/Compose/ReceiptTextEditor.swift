@@ -90,16 +90,23 @@ final class ReceiptTextView: NSTextView {
 
     // MARK: Plain text only
 
-    override var readablePasteboardTypes: [NSPasteboard.PasteboardType] { [.string] }
-    override var writablePasteboardTypes: [NSPasteboard.PasteboardType] { [.string] }
-    override var acceptableDragTypes: [NSPasteboard.PasteboardType] { [.string] }
+    /// The two names plain text has on a pasteboard. NSTextView still works with the old one.
+    private static let plainText: Set<NSPasteboard.PasteboardType> = [.string, NSPasteboard.PasteboardType("NSStringPboardType")]
 
-    override func paste(_ sender: Any?) {
-        pasteAsPlainText(sender)
+    // Of what a text view reads, writes and takes as a drop, only its plain text entries are kept, and the
+    // paste, copy and cut commands stay AppKit's own. Naming `.string` here instead broke all three: Paste
+    // and Match Style asks for the old name and found nothing to read, and Copy and Cut cannot write under
+    // the new one, so they emptied the clipboard.
+    override var readablePasteboardTypes: [NSPasteboard.PasteboardType] {
+        super.readablePasteboardTypes.filter(Self.plainText.contains)
     }
 
-    override func pasteAsRichText(_ sender: Any?) {
-        pasteAsPlainText(sender)
+    override var writablePasteboardTypes: [NSPasteboard.PasteboardType] {
+        super.writablePasteboardTypes.filter(Self.plainText.contains)
+    }
+
+    override var acceptableDragTypes: [NSPasteboard.PasteboardType] {
+        super.acceptableDragTypes.filter(Self.plainText.contains)
     }
 
     // MARK: Dropped files
