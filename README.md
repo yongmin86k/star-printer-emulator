@@ -64,7 +64,7 @@ Printed jobs are ordinary jobs: preview, Commands, Hex, Save PNG. The editor sho
 
 ## Using it with a StarIO10 app
 
-Any app built on Star's StarIO10 / StarXpand SDK (iOS, Android, or React Native via `react-native-star-io10`) can print to it.
+Any app built on Star's StarIO10 / StarXpand SDK (iOS, or React Native via `react-native-star-io10`) can print to it.
 
 1. Put the Mac and the device running the app (or the iOS Simulator on the same Mac) on the **same network/subnet**.
 2. Start the emulator. On first run, macOS may ask to allow incoming connections and Local Network access. Allow both.
