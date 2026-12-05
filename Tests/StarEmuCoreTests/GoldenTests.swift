@@ -16,6 +16,13 @@ import Testing
         try Golden.assertMatches(PNGExporter.stacked(pages), named: name)
     }
 
+    /// A document written in the app: every text style, a QR code and a barcode, through the encoder, the
+    /// parser and the renderer.
+    @Test func composedDocument() throws {
+        let pages = Renderer.render(StarPRNTEncoder.encode(StarPRNTEncoderTests.everything))
+        try Golden.assertMatches(PNGExporter.stacked(pages), named: "compose-sample")
+    }
+
     /// TSP100IIIW (StarGraphic) documents: raster only.
     @Test(arguments: ["image", "image-narrow", "qr", "receipt"])
     func tsp100IIIWDocument(name: String) throws {

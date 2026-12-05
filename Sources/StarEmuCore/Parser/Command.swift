@@ -1,6 +1,6 @@
 import Foundation
 
-public enum Alignment: UInt8, Sendable, Equatable {
+public enum Alignment: UInt8, Sendable, Equatable, Codable, CaseIterable {
     case left = 0, center = 1, right = 2
 }
 
@@ -12,7 +12,7 @@ public enum CutType: UInt8, Sendable, Equatable, Codable {
     public var feedsFirst: Bool { self == .fullAfterFeed || self == .partialAfterFeed }
 }
 
-public enum PrinterFont: UInt8, Sendable, Equatable {
+public enum PrinterFont: UInt8, Sendable, Equatable, Codable, CaseIterable {
     case a = 0, b = 1
 }
 

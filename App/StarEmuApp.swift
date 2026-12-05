@@ -17,8 +17,10 @@ struct StarEmuApp: App {
             ContentView()
                 .environment(model)
                 .task { model.start() }
-                .frame(minWidth: 860, minHeight: 560)
+                .frame(minWidth: 960, minHeight: 560)
         }
+        // First launch only: room for the editor beside a receipt preview large enough to read.
+        .defaultSize(width: 1180, height: 720)
         .commands { AppCommands(model: model) }
 
         Settings {
@@ -43,24 +45,30 @@ struct ContentView: View {
             VStack(spacing: 0) {
                 PrinterStatusView()
                 Divider()
-                JobListView()
+                SidebarListView()
             }
             .navigationSplitViewColumnWidth(min: 270, ideal: 300)
         } detail: {
-            if let job = model.selectedJob {
+            if let document = model.selectedDocument {
+                // One editor per document: its text view loads the document once and keeps its own undo history.
+                DocumentEditorView(document: document)
+                    .id(document.id)
+            } else if let job = model.selectedJob {
                 JobDetailView(job: job)
             } else if model.selection.count > 1 {
                 ContentUnavailableView(
-                    "\(model.selection.count) jobs selected",
+                    "\(model.selection.count) \(selectionNoun) selected",
                     systemImage: "doc.on.doc",
                     description: Text("Press Delete to remove them.")
                 )
             } else {
-                ContentUnavailableView(
-                    "No job selected",
-                    systemImage: "printer",
-                    description: Text("Print to this Mac (port \(String(model.settings.printPort))) or drop a .bin file here.")
-                )
+                ContentUnavailableView {
+                    Label("Nothing selected", systemImage: "printer")
+                } description: {
+                    Text("Print to this Mac (port \(String(model.settings.printPort))), drop a .bin file here, or write a receipt yourself.")
+                } actions: {
+                    Button("New Document") { model.newDocument() }
+                }
             }
         }
         .dropDestination(for: URL.self) { urls, _ in
@@ -73,6 +81,11 @@ struct ContentView: View {
             Text(model.lastError ?? "")
         }
     }
+
+    private var selectionNoun: String {
+        if model.selectedDocuments.isEmpty { return "jobs" }
+        return model.selectedJobs.isEmpty ? "documents" : "items"
+    }
 }
 
 struct AppCommands: Commands {
@@ -80,8 +93,20 @@ struct AppCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
+            Button("New Document") { model.newDocument() }
+                .keyboardShortcut("n")
             Button("Import Job…") { model.presentImportPanel() }
                 .keyboardShortcut("o")
+        }
+        CommandGroup(replacing: .printItem) {
+            Button("Print as Text") { model.printSelection(as: .text) }
+                .keyboardShortcut("p")
+                .disabled(!model.canPrintSelection(as: .text))
+            Button("Print as Image") { model.printSelection(as: .image) }
+                .keyboardShortcut("p", modifiers: [.command, .shift])
+                .disabled(!model.canPrintSelection(as: .image))
+            Button("Send to Printer…") { model.showsSendPopover = true }
+                .disabled(model.selectedDocument.map(model.canPrint) != true)
         }
         CommandGroup(replacing: .saveItem) {
             Button("Save PNG…") { model.selectedJob.map(model.presentSavePanel) }
@@ -96,6 +121,36 @@ struct AppCommands: Commands {
             Button("Delete All Jobs…") { model.confirmClearAll() }
                 .keyboardShortcut(.delete, modifiers: [.command, .shift])
                 .disabled(model.jobs.isEmpty)
+        }
+        CommandMenu("Format") {
+            let editor = model.editor
+            Group {
+                Toggle("Bold", isOn: editor.flag(\.bold))
+                    .keyboardShortcut("b")
+                Toggle("Underline", isOn: editor.flag(\.underline))
+                    .keyboardShortcut("u")
+                Toggle("Invert", isOn: editor.flag(\.invert))
+                Divider()
+                Picker("Font", selection: editor.value(style: \.font)) {
+                    Text("Font A").tag(PrinterFont?.some(.a))
+                    Text("Font B").tag(PrinterFont?.some(.b))
+                }
+                ScalePicker(title: "Width", selection: editor.value(style: \.widthScale))
+                ScalePicker(title: "Height", selection: editor.value(style: \.heightScale))
+            }
+            .disabled(!editor.isAttached || !editor.selection.hasTextLine)
+            Divider()
+            Group {
+                Button("Align Left") { editor.setLine { $0.alignment = .left } }
+                    .keyboardShortcut("{")
+                Button("Center") { editor.setLine { $0.alignment = .center } }
+                    .keyboardShortcut("|")
+                Button("Align Right") { editor.setLine { $0.alignment = .right } }
+                    .keyboardShortcut("}")
+                Divider()
+                LineKindPicker(selection: editor.value(line: \.kind))
+            }
+            .disabled(!editor.isAttached)
         }
     }
 }
