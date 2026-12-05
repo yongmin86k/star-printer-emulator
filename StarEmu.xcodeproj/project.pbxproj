@@ -8,27 +8,35 @@
 
 /* Begin PBXBuildFile section */
 		03BEFAAAC0D2F4B04D282114 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E806FFEE407A233BDAAA2024 /* AppSettings.swift */; };
+		184A6E62066DF0FF1953B9CE /* SendToPrinterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB0C62D183010F01402893D /* SendToPrinterView.swift */; };
 		19B8A56E3F1B6EDF994D5FC4 /* HexInspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE12435B1505D1F5C257F66E /* HexInspectorView.swift */; };
 		4B5E05790BC8C4140576F8DB /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F2C88B6BDE00936FDCA143A /* AppModel.swift */; };
 		4FEDF41283CC3F0163F6C450 /* PrinterStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DAFF51308E5615C6D74CFDC /* PrinterStatusView.swift */; };
-		6FE2D5E6998D938E90C1FB94 /* JobListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 389B9CDA3D746D5336A4AB99 /* JobListView.swift */; };
+		561D9FB5B3BC6DCE689B96DC /* EditorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 773F3F31A1A8767327BE560B /* EditorController.swift */; };
+		635166B8AEEA74BD880FD733 /* ReceiptTextEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57429D3DF009869833A10131 /* ReceiptTextEditor.swift */; };
 		BCE7262FF483AD3067B33BE1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 787354C2A3E80172957D4399 /* Assets.xcassets */; };
+		D0E606004D746BEC6A9DD56E /* SidebarListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A53686A42C23369B49531DD /* SidebarListView.swift */; };
 		EA43EB1B6444703FB452B8ED /* JobDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D9890EE59907F974C581193 /* JobDetailView.swift */; };
 		EB954FB32EA559FD932AAE54 /* StarEmuApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B6DA9F0EFA84AA42BCC3301 /* StarEmuApp.swift */; };
+		EBA14239327166C3199A5C3C /* DocumentEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3CE0CAB683F9942090CF404 /* DocumentEditorView.swift */; };
 		ED62771B5C1CCC57ACA275EE /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4C450080958589D8511E5E5 /* SettingsView.swift */; };
 		F350C106E49ECE02AAE2A68F /* StarEmuCore in Frameworks */ = {isa = PBXBuildFile; productRef = 88F31A2ABE769E8A8AC35C83 /* StarEmuCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0A53686A42C23369B49531DD /* SidebarListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarListView.swift; sourceTree = "<group>"; };
+		0CB0C62D183010F01402893D /* SendToPrinterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendToPrinterView.swift; sourceTree = "<group>"; };
 		1B6DA9F0EFA84AA42BCC3301 /* StarEmuApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarEmuApp.swift; sourceTree = "<group>"; };
-		389B9CDA3D746D5336A4AB99 /* JobListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobListView.swift; sourceTree = "<group>"; };
 		3D9890EE59907F974C581193 /* JobDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobDetailView.swift; sourceTree = "<group>"; };
 		3DAFF51308E5615C6D74CFDC /* PrinterStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrinterStatusView.swift; sourceTree = "<group>"; };
 		3F2C88B6BDE00936FDCA143A /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		430254514192302C8D929107 /* StarEmu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StarEmu.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4FA8F0CBE291CB405F68A370 /* StarEmu.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = StarEmu.entitlements; sourceTree = "<group>"; };
+		57429D3DF009869833A10131 /* ReceiptTextEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptTextEditor.swift; sourceTree = "<group>"; };
+		773F3F31A1A8767327BE560B /* EditorController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorController.swift; sourceTree = "<group>"; };
 		787354C2A3E80172957D4399 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B8008344C683744B5DEC2242 /* star-printer-emulator */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "star-printer-emulator"; path = .; sourceTree = SOURCE_ROOT; };
+		C3CE0CAB683F9942090CF404 /* DocumentEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentEditorView.swift; sourceTree = "<group>"; };
 		C4C450080958589D8511E5E5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		DE12435B1505D1F5C257F66E /* HexInspectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HexInspectorView.swift; sourceTree = "<group>"; };
 		E806FFEE407A233BDAAA2024 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
@@ -55,13 +63,25 @@
 				787354C2A3E80172957D4399 /* Assets.xcassets */,
 				DE12435B1505D1F5C257F66E /* HexInspectorView.swift */,
 				3D9890EE59907F974C581193 /* JobDetailView.swift */,
-				389B9CDA3D746D5336A4AB99 /* JobListView.swift */,
 				3DAFF51308E5615C6D74CFDC /* PrinterStatusView.swift */,
 				C4C450080958589D8511E5E5 /* SettingsView.swift */,
+				0A53686A42C23369B49531DD /* SidebarListView.swift */,
 				4FA8F0CBE291CB405F68A370 /* StarEmu.entitlements */,
 				1B6DA9F0EFA84AA42BCC3301 /* StarEmuApp.swift */,
+				0C979712A84339255E0D783A /* Compose */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		0C979712A84339255E0D783A /* Compose */ = {
+			isa = PBXGroup;
+			children = (
+				C3CE0CAB683F9942090CF404 /* DocumentEditorView.swift */,
+				773F3F31A1A8767327BE560B /* EditorController.swift */,
+				57429D3DF009869833A10131 /* ReceiptTextEditor.swift */,
+				0CB0C62D183010F01402893D /* SendToPrinterView.swift */,
+			);
+			path = Compose;
 			sourceTree = "<group>";
 		};
 		323E0C05A4B8A12E0BD6BB67 = {
@@ -175,11 +195,15 @@
 			files = (
 				4B5E05790BC8C4140576F8DB /* AppModel.swift in Sources */,
 				03BEFAAAC0D2F4B04D282114 /* AppSettings.swift in Sources */,
+				EBA14239327166C3199A5C3C /* DocumentEditorView.swift in Sources */,
+				561D9FB5B3BC6DCE689B96DC /* EditorController.swift in Sources */,
 				19B8A56E3F1B6EDF994D5FC4 /* HexInspectorView.swift in Sources */,
 				EA43EB1B6444703FB452B8ED /* JobDetailView.swift in Sources */,
-				6FE2D5E6998D938E90C1FB94 /* JobListView.swift in Sources */,
 				4FEDF41283CC3F0163F6C450 /* PrinterStatusView.swift in Sources */,
+				635166B8AEEA74BD880FD733 /* ReceiptTextEditor.swift in Sources */,
+				184A6E62066DF0FF1953B9CE /* SendToPrinterView.swift in Sources */,
 				ED62771B5C1CCC57ACA275EE /* SettingsView.swift in Sources */,
+				D0E606004D746BEC6A9DD56E /* SidebarListView.swift in Sources */,
 				EB954FB32EA559FD932AAE54 /* StarEmuApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -198,7 +222,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Receives print jobs from POS devices on your local network.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Receives print jobs from POS devices and sends documents to printers on your local network.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -284,7 +308,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Receives print jobs from POS devices on your local network.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Receives print jobs from POS devices and sends documents to printers on your local network.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",

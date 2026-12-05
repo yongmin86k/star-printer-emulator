@@ -91,7 +91,7 @@ public final class PrintServer: @unchecked Sendable {
 
     // MARK: - Listener (on queue)
 
-    private func handle(_ state: NWListener.State, of listener: NWListener, resume: ResumeOnce) {
+    private func handle(_ state: NWListener.State, of listener: NWListener, resume: ResumeOnce<UInt16>) {
         switch state {
         case .ready:
             boundPort = listener.port?.rawValue ?? 0
@@ -149,19 +149,5 @@ public final class PrintServer: @unchecked Sendable {
         case .ipv6(let address): return "[\(address)]:\(port.rawValue)"
         default: return "\(host):\(port.rawValue)"
         }
-    }
-}
-
-/// Resumes a continuation at most once. Only touched on the server queue.
-private final class ResumeOnce: @unchecked Sendable {
-    private var continuation: CheckedContinuation<UInt16, Error>?
-
-    init(_ continuation: CheckedContinuation<UInt16, Error>) {
-        self.continuation = continuation
-    }
-
-    func callAsFunction(_ result: Result<UInt16, Error>) {
-        continuation?.resume(with: result)
-        continuation = nil
     }
 }

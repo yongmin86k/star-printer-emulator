@@ -57,12 +57,10 @@ private struct JobStatusLine: View {
     let pages: [Page]
 
     var body: some View {
-        let width = pages.first?.bitmap.width ?? 0
-        let height = pages.reduce(0) { $0 + $1.bitmap.height }
         let warnings = pages.flatMap(\.warnings)
         HStack(spacing: 12) {
             Text("\(pages.count) page\(pages.count == 1 ? "" : "s")")
-            Text("\(width)×\(height) dots (\(String(format: "%.0f", Double(height) / 8)) mm)")
+            Text(pages.paperSize)
             Text("from \(job.remote)")
             Spacer()
             if !warnings.isEmpty {
@@ -75,6 +73,15 @@ private struct JobStatusLine: View {
         .foregroundStyle(.secondary)
         .padding(.horizontal, 10)
         .padding(.vertical, 5)
+    }
+}
+
+extension [Page] {
+    /// "576×502 dots (63 mm)": the paper all pages take together, at 8 dots per mm.
+    var paperSize: String {
+        let width = first?.bitmap.width ?? 0
+        let height = reduce(0) { $0 + $1.bitmap.height }
+        return "\(width)×\(height) dots (\(String(format: "%.0f", Double(height) / 8)) mm)"
     }
 }
 
@@ -152,7 +159,9 @@ private struct PageView: View {
             if let image = page.bitmap.cgImage() {
                 Image(decorative: image, scale: 1)
                     .resizable()
-                    .interpolation(.none)
+                    // Enlarged, each dot stays a sharp square. Shrunk, dots are averaged: picking one in
+                    // several drops the thin strokes of small text.
+                    .interpolation(scale < 1 ? .high : .none)
                     .frame(width: CGFloat(page.bitmap.width) * scale, height: CGFloat(page.bitmap.height) * scale)
                     .background(Color.white)   // paper stays white in Dark Mode
                     .overlay(alignment: .topLeading) { EventMarkers(page: page, scale: scale) }

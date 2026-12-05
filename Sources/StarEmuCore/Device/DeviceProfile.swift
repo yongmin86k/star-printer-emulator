@@ -1,3 +1,13 @@
+/// Command dialect a printer model speaks.
+public enum CommandSet: String, Sendable, Codable, CaseIterable {
+    /// Text, barcodes, QR codes and `ESC GS S` image bands (mC-Print3).
+    case starPRNT
+    /// Star raster mode only (TSP100IIIW): everything on paper is an image.
+    case starGraphic
+
+    public var printsText: Bool { self == .starPRNT }
+}
+
 /// Static description of an emulated printer model.
 public struct DeviceProfile: Sendable, Equatable, Identifiable {
     /// Stable key for settings and the CLI (`--model`).
@@ -5,6 +15,7 @@ public struct DeviceProfile: Sendable, Equatable, Identifiable {
     /// Full model string in the discovery reply. StarIO10 derives model and emulation from it (docs/protocol-notes.md).
     public var modelName: String
     public var displayName: String
+    public var commandSet: CommandSet
     public var dotsPerLine: Int
     public var dpi: Int
     public var printPort: UInt16
@@ -29,6 +40,7 @@ public struct DeviceProfile: Sendable, Equatable, Identifiable {
         id: "mcprint3",
         modelName: "MCP31L (STR-001)",
         displayName: "mC-Print3",
+        commandSet: .starPRNT,
         dotsPerLine: 576,
         dpi: 203,
         printPort: 9100,
@@ -46,6 +58,7 @@ public struct DeviceProfile: Sendable, Equatable, Identifiable {
         id: "tsp100iiiw",
         modelName: "TSP143IIIW (STR_T-001)",
         displayName: "TSP100IIIW",
+        commandSet: .starGraphic,
         dotsPerLine: 576,
         dpi: 203,
         printPort: 9100,
