@@ -30,7 +30,7 @@
 		3D9890EE59907F974C581193 /* JobDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobDetailView.swift; sourceTree = "<group>"; };
 		3DAFF51308E5615C6D74CFDC /* PrinterStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrinterStatusView.swift; sourceTree = "<group>"; };
 		3F2C88B6BDE00936FDCA143A /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
-		430254514192302C8D929107 /* StarEmu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StarEmu.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		430254514192302C8D929107 /* StarPrinter Emulator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "StarPrinter Emulator.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		4FA8F0CBE291CB405F68A370 /* StarEmu.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = StarEmu.entitlements; sourceTree = "<group>"; };
 		57429D3DF009869833A10131 /* ReceiptTextEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiptTextEditor.swift; sourceTree = "<group>"; };
 		773F3F31A1A8767327BE560B /* EditorController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorController.swift; sourceTree = "<group>"; };
@@ -105,7 +105,7 @@
 		D532A660D22801F9701EC98E /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				430254514192302C8D929107 /* StarEmu.app */,
+				430254514192302C8D929107 /* StarPrinter Emulator.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -138,7 +138,7 @@
 				88F31A2ABE769E8A8AC35C83 /* StarEmuCore */,
 			);
 			productName = StarEmu;
-			productReference = 430254514192302C8D929107 /* StarEmu.app */;
+			productReference = 430254514192302C8D929107 /* StarPrinter Emulator.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -218,7 +218,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/StarEmu.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
@@ -227,7 +227,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_NAME = "StarPrinter Emulator";
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
@@ -304,7 +304,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/StarEmu.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
@@ -313,7 +313,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_NAME = "StarPrinter Emulator";
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
